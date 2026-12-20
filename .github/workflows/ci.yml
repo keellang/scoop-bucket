@@ -1,0 +1,28 @@
+name: Test Scoop Manifest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-scoop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON & install via Scoop
+        shell: pwsh
+        run: |
+          Get-Content -Raw bucket/keel.json | ConvertFrom-Json | Out-Null
+          if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+            Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+          }
+          scoop install ./bucket/keel.json
+          keel --version
+          $tmp = Join-Path $env:RUNNER_TEMP "keel-smoke"
+          keel new $tmp
+          Push-Location $tmp
+          keel run --eval
+          Pop-Location
