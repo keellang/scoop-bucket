@@ -19,10 +19,15 @@ jobs:
           if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
             Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
           }
-          scoop install ./bucket/keel.json
+          $manifest = (Resolve-Path bucket\keel.json).Path
+          scoop install $manifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
           keel --version
           $tmp = Join-Path $env:RUNNER_TEMP "keel-smoke"
           keel new $tmp
           Push-Location $tmp
-          keel run --eval
+          $out = keel run --eval
+          Write-Output $out
+          if ($out -notmatch "hello from keel_smoke") { throw "unexpected output: $out" }
           Pop-Location
