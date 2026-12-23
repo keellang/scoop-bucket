@@ -1,5 +1,5 @@
 {
-    "version": "1.0.0",
+    "version": "1.2.0",
     "description": "GC-first, 5-axis orthogonal programming language with a zero-OCaml self-hosted compiler (LLVM + WASM)",
     "homepage": "https://keellang.github.io",
     "license": {
@@ -8,9 +8,9 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/keellang/keel/releases/download/v1.0.0/keel-1.0.0-x86_64-pc-windows-msvc.zip",
-            "hash": "9d163b7f80cefd97a2bcc60611e5701ec6dba324b662b1ad5de34b16dc34cf54",
-            "extract_dir": "keel-1.0.0-x86_64-pc-windows-msvc"
+            "url": "https://github.com/keellang/keel/releases/download/v1.2.0/keel-1.2.0-x86_64-pc-windows-msvc.zip",
+            "hash": "9b5c11afe627b9a81ac96e4f646201e2b5780c05e1b0bedd7afa74496e42f40a",
+            "extract_dir": "keel-1.2.0-x86_64-pc-windows-msvc"
         }
     },
     "bin": "bin\\keel.exe",
